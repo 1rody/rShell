@@ -34,11 +34,11 @@ done
 
 touch "$HOME/.config/rice/welcome-seen" "$HOME/.config/rice/welcome-off"
 mkdir -p "$HOME/.config/autostart"
-cat <<'DESKTOP' > "$HOME/.config/autostart/rshell.desktop"
+cat <<DESKTOP > "$HOME/.config/autostart/rshell.desktop"
 [Desktop Entry]
 Type=Application
 Name=rShell
-Exec=bash -c 'PATH=$HOME/.local/bin:$PATH rice-desktop start'
+Exec=$HOME/.local/bin/rshell-start
 X-GNOME-Autostart-enabled=true
 DESKTOP
 P="$HOME/.config/cosmic/com.system76.CosmicPanel/v1/entries"
