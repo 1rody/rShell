@@ -209,6 +209,10 @@ def dpms(state):
 
 def leave():
     wm = detect()
+    if "COSMIC" in os.environ.get("XDG_CURRENT_DESKTOP", ""):
+        sid = os.environ.get("XDG_SESSION_ID") or out(["loginctl", "show-user", os.environ.get("USER", ""), "-p", "Display", "--value"]).strip()
+        quiet(["loginctl", "terminate-session", sid])
+        return
     if wm == "niri":
         return quiet(["niri", "msg", "action", "quit", "--skip-confirmation"])
     if wm == "hyprland":

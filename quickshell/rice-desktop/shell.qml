@@ -437,7 +437,8 @@ ShellRoot {
     // ---- dashboard (middle of the bar edge, SUPER + W for wallpapers)
     Launcher { }
     WallPicker { }
-    Bar { id: mainBar; nf: notifs }
+    Bar { id: mainBar; nf: notifs; screen: root.scr }
+    Variants { model: Quickshell.screens.slice(1); Bar { required property var modelData; screen: modelData; nf: notifs } }
     // a click on the desktop closes the bar's open card or tray menu (it lies under the windows, over the wallpaper)
     PanelWindow {
         visible: mainBar.sticky
