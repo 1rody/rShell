@@ -2,19 +2,16 @@ pragma Singleton
 import Quickshell
 import Quickshell.Io
 import Quickshell.Hyprland
+import Quickshell.WindowManager
 import QtQuick
 
-// The window manager the shell runs in: Hyprland or niri. The bar, the island and the game bar ask this for the
-// workspaces and the focused window, so they work the same on both.
-// Hyprland: Quickshell's own Hyprland module. niri: `niri msg --json event-stream` (the workspaces of each monitor,
-// the windows, the focused one), kept up to date as niri sends changes.
 Singleton {
     id: wm
     readonly property bool niri: !!Quickshell.env("NIRI_SOCKET")
-    readonly property bool hypr: !niri
-    readonly property string name: niri ? "niri" : "Hyprland"
+    readonly property bool hypr: !niri && !cosmic
+    readonly property bool cosmic: (Quickshell.env("XDG_CURRENT_DESKTOP") || "").indexOf("COSMIC") >= 0
+    readonly property string name: niri ? "niri" : cosmic ? "COSMIC" : "Hyprland"
 
-    // ---------- niri: what the event stream says ----------
     property var nWs: []                 // [{id, idx, name, output, is_active, is_focused, active_window_id}]
     property var nWin: ({})              // id -> {id, title, app_id, workspace_id, is_focused, is_floating}
     property var nFocusWin: null         // id of the focused window
@@ -33,7 +30,6 @@ Singleton {
                 wm.handle(ev)
             }
         }
-        // niri restarted or the stream stopped: start it again
         onExited: restart.restart()
     }
     Timer { id: restart; interval: 1500; onTriggered: if (wm.niri) stream.running = true }
@@ -63,7 +59,6 @@ Singleton {
         } else if (ev.WindowOpenedOrChanged) {
             const w = ev.WindowOpenedOrChanged.window
             const old = nWin[w.id]
-            // only the title changed (terminals and browsers do that all the time): no need to wake the whole bar
             if (old && old.workspace_id === w.workspace_id && old.is_focused === w.is_focused && old.is_floating === w.is_floating) {
                 old.title = w.title; old.app_id = w.app_id
                 if (w.is_focused) titleTick++
@@ -84,14 +79,11 @@ Singleton {
         } else if (ev.OverviewOpenedOrClosed) {
             overview = ev.OverviewOpenedOrClosed.is_open
         } else return
-        // niri sends a few events for one switch (the workspace, its window, the focus): the bar and the island
-        // look at them once, after the last one, instead of three times in a row
         if (!pending) { pending = true; Qt.callLater(wm.bump) }
     }
     property bool pending: false
     function bump() { pending = false; tick++ }
 
-    // the monitor the user works on (niri: the one with the focused workspace)
     readonly property string focusedOutput: {
         tick
         const f = nWs.find(w => w.is_focused)
@@ -102,9 +94,11 @@ Singleton {
         return nWs.filter(w => w.output === o).sort((a, b) => a.idx - b.idx)
     }
 
-    // ---------- what the shell asks (the same on both) ----------
-    // the number of the active workspace (niri: its place on the focused monitor, 1 = the top one)
     readonly property int focusedId: {
+        if (cosmic) {
+            const i = cWs.findIndex(w => w.active)
+            return i < 0 ? 1 : i + 1
+        }
         if (niri) {
             tick
             const f = nWs.find(w => w.is_focused) || nWs.find(w => w.is_active && w.output === focusedOutput)
@@ -112,8 +106,11 @@ Singleton {
         }
         return Hyprland.focusedWorkspace ? Hyprland.focusedWorkspace.id : 1
     }
-    // a workspace with windows on it
     function occupied(n) {
+        if (cosmic) {
+            const w = cWs[n - 1]
+            return !!w && w.active
+        }
         if (niri) {
             const w = wsOn("").find(x => x.idx === n)
             if (!w) return false
@@ -124,11 +121,10 @@ Singleton {
         for (let i = 0; i < l.length; i++) if (l[i].id === n && l[i].toplevels && l[i].toplevels.values.length > 0) return true
         return false
     }
-    // the highest workspace number in use (at least `min`)
     function maxWs(min) {
         let m = min || 1
+        if (cosmic) return Math.max(m, cWs.length)
         if (niri) {
-            // niri always keeps one empty workspace at the end: it is not counted
             const l = wsOn("")
             for (const w of l) if ((occupied(w.idx) || w.is_active) && w.idx > m) m = w.idx
             return Math.min(m, 20)
@@ -137,9 +133,9 @@ Singleton {
         for (let i = 0; i < l.length; i++) if (l[i].id > m && l[i].id <= 20) m = l[i].id
         return m
     }
-    // the focused window: its title and app
     readonly property var focusedWindow: {
         tick; titleTick
+        if (cosmic) return null
         if (niri) {
             const w = nFocusWin !== null ? nWin[nFocusWin] : null
             return w ? { title: w.title || "", appId: w.app_id || "", floating: w.is_floating === true } : null
@@ -150,6 +146,16 @@ Singleton {
     readonly property string activeTitle: focusedWindow ? focusedWindow.title : ""
     readonly property string activeApp: focusedWindow ? focusedWindow.appId : ""
 
-    // go to a workspace: a number, or "e+1" / "e-1" for the next / previous one
-    function goWs(n) { Quickshell.execDetached(["bash", "-c", "\"$HOME/.local/bin/ws-go\" \"$1\"", "_", String(n)]) }
+    function goWs(n) {
+        if (cosmic) {
+            const cur = focusedId
+            const i = n === "e+1" ? cur : n === "e-1" ? cur - 2 : Number(n) - 1
+            const w = cWs[i]
+            if (w) w.activate()
+            return
+        }
+        Quickshell.execDetached(["bash", "-c", "\"$HOME/.local/bin/ws-go\" \"$1\"", "_", String(n)])
+    }
+
+    readonly property var cWs: { const s = Quickshell.screens[0]; return s ? WindowManager.screenProjection(s).windowsets : [] }
 }
