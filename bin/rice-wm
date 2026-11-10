@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""rice-wm: which window manager runs DarkShadow's Shell (Hyprland or niri), and the few things the shell asks it.
+"""rice-wm: which window manager runs rodySHELL (Hyprland or niri), and the few things the shell asks it.
 
   rice-wm                          hyprland | niri | none
   rice-wm label                    Hyprland | niri

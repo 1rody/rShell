@@ -8,7 +8,7 @@ import Quickshell.Services.SystemTray
 import Quickshell.Widgets
 import QtQuick
 
-// The DarkShadow bar: the bar of this shell, made in Quickshell (Settings > DarkShadow bar and Bar layout).
+// The rodySHELL bar: the bar of this shell, made in Quickshell (Settings > rodySHELL bar and Bar layout).
 // Styles: flat, island (one pill), islands (a pill for each side), pills (a pill for each module), notch (the middle
 // grows out of the screen edge, the sides are islands), dynamic (Material 3: tonal pills in your theme color, the
 // launcher and the active workspace in your key color, soft state layers on hover, and in the middle an island that
@@ -69,11 +69,11 @@ PanelWindow {
     readonly property bool islAlone: ["left", "center", "right"].some(function(z) { const m = lay[z] || []; return m.length === 1 && m[0] === "island" })
     readonly property bool atBottom: bc.position === "bottom"
     readonly property int barH: bc.height ? bc.height : 38
-    // tray icons: Settings > DarkShadow bar > Tray icon size (never taller than the bar)
+    // tray icons: Settings > rodySHELL bar > Tray icon size (never taller than the bar)
     readonly property int traySize: Math.min(barH - 8, bc.tray_size ? bc.tray_size : 18)
     readonly property int nws: bc.workspaces ? bc.workspaces : 5
     readonly property string wsStyle: bc.ws_style === "pacman" || bc.ws_style === "letters" || bc.ws_style === "numbers" ? bc.ws_style : "dots"
-    // the launcher button: a distro logo (Nerd Font) or the app grid (Settings > DarkShadow bar > Launcher icon)
+    // the launcher button: a distro logo (Nerd Font) or the app grid (Settings > rodySHELL bar > Launcher icon)
     readonly property var logos: ({
         tux: 0xF17C, arch: 0xF303, gentoo: 0xF30D, fedora: 0xF30A, debian: 0xF306, ubuntu: 0xF31B, nixos: 0xF313,
         cachyos: 0xF385, endeavouros: 0xF322, manjaro: 0xF312, linuxmint: 0xF30E, opensuse: 0xF314, void: 0xF32E,

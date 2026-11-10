@@ -4,7 +4,7 @@ import Quickshell.Wayland
 import QtQuick
 import QtQuick.Effects
 
-// The DarkShadow Launcher: the app launcher of this shell (Settings > Rofi > Launcher). It looks like Rofi does and
+// The rodySHELL Launcher: the app launcher of this shell (Settings > Rofi > Launcher). It looks like Rofi does and
 // uses the same settings (theme, style, position, width, corners, transparency, icons, font size, lines).
 // Type to search, arrows or Tab to move, Enter to open, Esc to close. "2+2" calculates (Enter copies the result),
 // anything else can be searched on the web. The apps you open most come first.

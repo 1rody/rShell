@@ -16,7 +16,7 @@ Item {
         { key: "main", label: "Text", desc: I18n.t("Everything you read in the interface"), sample: "The quick brown fox jumps over the lazy dog", px: 17, sym: "text_fields", g: "" },
         { key: "reading", label: "Descriptions", desc: I18n.t("The small lines under settings"), sample: "Lower is more see-through. Blur sits behind it.", px: 14, sym: "notes", g: "" },
         { key: "numbers", label: "Numbers", desc: I18n.t("Clocks and stats"), sample: "12:45  ·  98%  ·  3.14", px: 26, sym: "pin", g: "" },
-        { key: "mono", label: "Monospace", desc: I18n.t("Terminal (kitty) and code"), sample: "~/shadows-shell $ rice-update", px: 15, sym: "terminal", g: "" },
+        { key: "mono", label: "Monospace", desc: I18n.t("Terminal (kitty) and code"), sample: "~/rodyshell $ rice-update", px: 15, sym: "terminal", g: "" },
         { key: "icons", label: I18n.t("Icon font"), desc: I18n.t("Nerd Font symbols in the bar and widgets"), sample: "        ", px: 20, sym: "emoji_symbols", g: "" }
     ]
     readonly property var suggestions: ["Google Sans Flex", "Google Sans Code", "Rubik", "Inter", "Google Sans", "Outfit", "Space Grotesk", "Gabarito", "Readex Pro", "Manrope", "JetBrainsMono Nerd Font", "Iosevka Nerd Font"]
@@ -45,7 +45,7 @@ Item {
     Timer { id: refresh; interval: 500; onTriggered: stateProc.running = true }
 
     property string openKey: ""     // the card whose suggestions are open
-    property string sampleText: "DarkShadow's Shell — made for you"
+    property string sampleText: "rodySHELL — made for you"
     // the 15 roles of the Material 3 type scale: name, size, weight
     readonly property var scale: [
         ["displayLarge", 57, Font.Normal], ["displayMedium", 45, Font.Normal], ["displaySmall", 36, Font.Normal],

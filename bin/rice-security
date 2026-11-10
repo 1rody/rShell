@@ -381,7 +381,7 @@ def cmd_delete(name):
 def harden_cmd(on):
     if on:
         body = "\\n".join("%s = %s" % kv for kv in HARDEN)
-        return "printf '# DarkShadow Shell: Settings > Security > Experimental\\n%s\\n' | sudo tee %s >/dev/null && sudo sysctl --system >/dev/null && echo Done" % (body, SYSCTL)
+        return "printf '# rodySHELL: Settings > Security > Experimental\\n%s\\n' | sudo tee %s >/dev/null && sudo sysctl --system >/dev/null && echo Done" % (body, SYSCTL)
     return "sudo rm -f %s && echo 'Removed. The old values come back after a restart.'" % SYSCTL
 
 
@@ -432,10 +432,10 @@ def cmd_weekly(on):
     if on:
         os.makedirs(d, exist_ok=True)
         open(d + "/%s.service" % TIMER, "w").write(
-            "[Unit]\nDescription=DarkShadow Shell: weekly quick virus scan\n\n[Service]\nType=oneshot\nNice=19\nIOSchedulingClass=idle\n"
+            "[Unit]\nDescription=rodySHELL: weekly quick virus scan\n\n[Service]\nType=oneshot\nNice=19\nIOSchedulingClass=idle\n"
             "ExecStart=%s/.local/bin/rice-security scan quick --notify\n" % HOME)
         open(d + "/%s.timer" % TIMER, "w").write(
-            "[Unit]\nDescription=DarkShadow Shell: weekly quick virus scan\n\n[Timer]\nOnCalendar=weekly\nPersistent=true\nRandomizedDelaySec=1h\n\n[Install]\nWantedBy=timers.target\n")
+            "[Unit]\nDescription=rodySHELL: weekly quick virus scan\n\n[Timer]\nOnCalendar=weekly\nPersistent=true\nRandomizedDelaySec=1h\n\n[Install]\nWantedBy=timers.target\n")
         run(["systemctl", "--user", "daemon-reload"])
         run(["systemctl", "--user", "enable", "--now", TIMER + ".timer"])
     else:

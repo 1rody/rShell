@@ -1,4 +1,4 @@
--- DarkShadow's Shell: Infinite Desktop (Settings > Desktop > Infinite Desktop, or SUPER + F)
+-- rodySHELL: Infinite Desktop (Settings > Desktop > Infinite Desktop, or SUPER + F)
 -- The windows of a workspace float on an endless canvas. While it is on:
 --   CTRL + mouse wheel          zoom out / in around the pointer (the windows get smaller and come together)
 --   SUPER + mouse wheel         move the canvas up / down      SUPER + SHIFT + wheel: left / right

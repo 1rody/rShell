@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="500" viewBox="0 0 1280 500" role="img" aria-label="DarkShadow's Shell">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="500" viewBox="0 0 1280 500" role="img" aria-label="rodySHELL">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#0b0c12"/><stop offset="0.6" stop-color="#07070a"/><stop offset="1" stop-color="#030304"/>
@@ -39,7 +39,7 @@
   <rect x="0.5" y="0.5" width="1279" height="499" rx="18" fill="none" stroke="#fff" stroke-opacity="0.09"/>
 
   <text x="640" y="296" text-anchor="middle" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
-        font-size="68" font-weight="700" letter-spacing="-2" fill="url(#title)">DarkShadow's Shell</text>
+        font-size="68" font-weight="700" letter-spacing="-2" fill="url(#title)">rodySHELL</text>
   <text x="640" y="334" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace"
         font-size="14" letter-spacing="5" fill="#a3a6b4">QUICKSHELL  ·  WAYBAR  ·  WIDGETS  ·  DASHBOARD</text>
 

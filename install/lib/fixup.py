@@ -2,8 +2,8 @@
 
 - require("x") lines whose x.lua does not exist here are commented out (instead of breaking the config)
 - values that newer Hyprland versions reject are clamped (shadow render_power 1..4)
-- V3.17: the Hyprland autostart starts the DarkShadow bar (rice-bar start: Waybar only if you switched it off) and
-  ALT + Space opens the DarkShadow Launcher (rice-launch: Rofi if you chose Rofi). A copy of the file is kept next to it
+- V3.17: the Hyprland autostart starts the rodySHELL bar (rice-bar start: Waybar only if you switched it off) and
+  ALT + Space opens the rodySHELL Launcher (rice-launch: Rofi if you chose Rofi). A copy of the file is kept next to it
 Prints one line per change. Safe to run many times.
 """
 import json
@@ -27,7 +27,7 @@ def fix_requires(path):
         if os.path.exists(base + ".lua") or os.path.exists(os.path.join(base, "init.lua")):
             return m.group(0)
         changes.append("%s: module '%s' is not on this computer, turned it off" % (os.path.basename(path), name))
-        return "%s-- [DarkShadow's Shell] missing on this computer: %s" % (indent, m.group(0).strip())
+        return "%s-- [rodySHELL] missing on this computer: %s" % (indent, m.group(0).strip())
     n = re.sub(r'^([ \t]*)require\(\s*"([^"]+)"\s*\)[^\n]*$', repl, s, flags=re.M)
     if n != s:
         open(path, "w").write(n)
@@ -91,7 +91,7 @@ def migrate_main(path):
     if "XF86AudioRaiseVolume" not in n:
         n = n.rstrip("\n") + """
 
--- volume keys of laptops, keyboards and headphones (added by DarkShadow's Shell V3.19)
+-- volume keys of laptops, keyboards and headphones (added by rodySHELL V3.19)
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("$HOME/.local/bin/rice-volume up"),   { locked = true })
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("$HOME/.local/bin/rice-volume down"), { locked = true })
 hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("$HOME/.local/bin/rice-volume mute"), { locked = true })
@@ -101,7 +101,7 @@ hl.bind("XF86AudioMicMute",     hl.dsp.exec_cmd("$HOME/.local/bin/rice-volume mi
     n = n.replace('hl.dsp.exec_cmd("hyprlock")', 'hl.dsp.exec_cmd("$HOME/.local/bin/rice-lock now")')
     # V3.43: settings this Hyprland does not know are skipped instead of stopping the whole config (rice-guard.lua)
     if "rice-guard" not in n and os.path.exists(os.path.join(hypr, "rice-guard.lua")):
-        n = '-- DarkShadow\'s Shell: settings this Hyprland does not know are skipped instead of stopping the config\npcall(require, "rice-guard")\n\n' + n
+        n = '-- rodySHELL\'s Shell: settings this Hyprland does not know are skipped instead of stopping the config\npcall(require, "rice-guard")\n\n' + n
     # V3.22: outer gaps 5 by default (only when it still has the old default 12; Settings > Hyprland changes it)
     n = re.sub(r'^(\s*gaps_out\s*=\s*)12(\s*,)', r'\g<1>5\2', n, count=1, flags=re.M)
     if n != s:
@@ -109,7 +109,7 @@ hl.bind("XF86AudioMicMute",     hl.dsp.exec_cmd("$HOME/.local/bin/rice-volume mi
         if not os.path.exists(bak):
             open(bak, "w").write(s)
         open(path, "w").write(n)
-        changes.append("hyprland.lua: bar, launcher and volume keys of DarkShadow's Shell (copy: hyprland.lua.bak-bar)")
+        changes.append("hyprland.lua: bar, launcher and volume keys of rodySHELL (copy: hyprland.lua.bak-bar)")
 
 
 if os.path.isdir(hypr):

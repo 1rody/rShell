@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Started with the window manager instead of plain swaync: swaync shows notifications unless the shell does it
-# itself (Settings > Notifications > Shown by: DarkShadow; rice-cc engine shell).
+# itself (Settings > Notifications > Shown by: rodySHELL; rice-cc engine shell).
 # Other notification daemons (mako, dunst) start by themselves through D-Bus when an app sends a notification
 # before ours runs (on niri that is mako's plain blue box): they are stopped, and D-Bus is told to start this
 # script instead of them from now on.

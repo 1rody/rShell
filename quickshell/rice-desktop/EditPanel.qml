@@ -244,13 +244,13 @@ Item {
             Section {
                 order: 2
                 icon: "tune"; glyph: ""; title: "Quick settings"
-                sub: (Look.blur ? "Glass" : "Solid") + "  ·  " + (Look.theme === "google" ? "Google" : (Look.theme === "outline" ? "Outline" : "DarkShadow")) + "  ·  " + Fonts.main
+                sub: (Look.blur ? "Glass" : "Solid") + "  ·  " + (Look.theme === "google" ? "Google" : (Look.theme === "outline" ? "Outline" : "rodySHELL")) + "  ·  " + Fonts.main
                 Switchy { label: "Glass (blur behind widgets)"; on: Look.blur; onFlipped: function(v) { Look.blur = v; ep.ds(["widgets-blur", v ? "on" : "off"]) } }
                 Switchy { label: "Colors follow the wallpaper"; on: Look.adapt; onFlipped: function(v) { Look.adapt = v; ep.ds(["widgets-adapt", v ? "on" : "off"]) } }
                 Switchy { label: "Hide while windows are open"; on: ep.root ? ep.root.cfg.autoHide === true : false; onFlipped: function(v) { ep.ds(["auto-hide", v ? "on" : "off"]) } }
                 Switchy { label: "Snap to a grid"; on: ep.ed ? ep.ed.grid : false; onFlipped: function(v) { ep.ed.grid = v } }
                 Label { text: "Widget style" }
-                Pills { options: [["shadow", "DarkShadow"], ["google", "Google"], ["outline", "Outline"]]; current: Look.theme
+                Pills { options: [["shadow", "rodySHELL"], ["google", "Google"], ["outline", "Outline"]]; current: Look.theme
                     onChosen: function(v) { Look.theme = v; ep.ds(["widgets-theme", v]) } }
                 Label { text: "Font" }
                 Pills { options: [["Google Sans Flex", "Google Sans"], ["Rubik", "Rubik"], ["Inter", "Inter"], ["Outfit", "Outfit"]]; current: Fonts.main

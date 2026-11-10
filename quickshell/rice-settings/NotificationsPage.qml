@@ -45,7 +45,7 @@ Item {
 
     // the themes, the same colors the shell uses (rice-desktop/NPal.qml)
     readonly property var themes: [
-        { k: "shell", n: "DarkShadow", d: "Your theme color, softly" },
+        { k: "shell", n: "rodySHELL", d: "Your theme color, softly" },
         { k: "graphite", n: "Graphite", d: "Neutral grey" },
         { k: "black", n: "Black", d: "Deep black, OLED" },
         { k: "slate", n: "Slate", d: "Cool blue grey" },
@@ -112,8 +112,8 @@ Item {
 
         SegRow {
             label: I18n.t("Shown by")
-            desc: page.engine === "shell" ? "DarkShadow: its own pop-ups and the control center (SUPER + N)" : "swaync: its pop-ups and its panel"
-            options: [{ label: "DarkShadow", value: "shell" }, { label: "swaync", value: "swaync" }]
+            desc: page.engine === "shell" ? "rodySHELL: its own pop-ups and the control center (SUPER + N)" : "swaync: its pop-ups and its panel"
+            options: [{ label: "rodySHELL", value: "shell" }, { label: "swaync", value: "swaync" }]
             current: page.engine
             onChosen: function(x) { page.setEngine(x) }
         }

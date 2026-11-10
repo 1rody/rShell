@@ -2,7 +2,7 @@ import Quickshell
 import Quickshell.Io
 import QtQuick
 
-// Settings > DarkShadow bar: the style, position and size of the bar (rice-bar). What sits where: Bar layout.
+// Settings > rodySHELL bar: the style, position and size of the bar (rice-bar). What sits where: Bar layout.
 Item {
     id: page
     property var ctl
@@ -280,9 +280,9 @@ Item {
             T { kind: "title"; text: I18n.t("Old bar"); font.pixelSize: 16; font.bold: true; topPadding: 10 }
             ToggleRow {
                 label: I18n.t("Use Waybar instead")
-                desc: I18n.t("Go back to the old Waybar if the DarkShadow bar gives you trouble. Waybar needs to be installed")
+                desc: I18n.t("Go back to the old Waybar if the rodySHELL bar gives you trouble. Waybar needs to be installed")
                 checked: page.v("enabled", true) !== true
-                onToggled: function(x) { Quickshell.execDetached(["bash", "-c", "\"$HOME/.local/bin/rice-bar\" " + (x ? "off" : "on")]); page.ctl.status = x ? "Waybar" : "DarkShadow bar"; refresh.restart() }
+                onToggled: function(x) { Quickshell.execDetached(["bash", "-c", "\"$HOME/.local/bin/rice-bar\" " + (x ? "off" : "on")]); page.ctl.status = x ? "Waybar" : "rodySHELL bar"; refresh.restart() }
             }
         }
     }

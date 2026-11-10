@@ -30,7 +30,7 @@ Item {
 
     // widget styles (Settings > Widgets > Theme)
     readonly property var themes: [
-        { k: "shadow", n: "DarkShadow", d: "Frosted glass, black and white" },
+        { k: "shadow", n: "rodySHELL", d: "Frosted glass, black and white" },
         { k: "google", n: "Google", d: "Soft cards in your theme color" },
         { k: "outline", n: "Outline", d: "No fill, just a thin line" }
     ]

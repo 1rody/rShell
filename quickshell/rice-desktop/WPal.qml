@@ -76,6 +76,6 @@ QtObject {
     property color edge: theme === "outline" ? Qt.rgba(light ? 0 : 1, light ? 0 : 1, light ? 0 : 1, 0.42 * (k > 0.02 ? 1 : 0.5))
                        : light ? Qt.rgba(0, 0, 0, 0.09 * k) : Qt.rgba(1, 1, 1, (glass ? 0.10 : 0.06) * k)
     Behavior on edge { ColorAnimation { duration: 400 } }
-    // a soft light along the top of dark glass (the DarkShadow look only)
+    // a soft light along the top of dark glass (the rodySHELL look only)
     readonly property bool shine: theme === "shadow" && glass && !light
 }

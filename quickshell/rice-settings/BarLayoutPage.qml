@@ -2,7 +2,7 @@ import Quickshell
 import Quickshell.Io
 import QtQuick
 
-// Settings > Bar layout: drag the modules of the DarkShadow bar between left, center and right,
+// Settings > Bar layout: drag the modules of the rodySHELL bar between left, center and right,
 // reorder them, or hide them.
 Item {
     id: page

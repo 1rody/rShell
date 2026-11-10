@@ -209,12 +209,12 @@ def profile_set(name):
     if name not in ("power-saver", "balanced", "performance"):
         sys.exit("profile: power-saver|balanced|performance")
     if not shutil.which("powerprofilesctl"):
-        bg(["notify-send", "-a", "DarkShadow's Shell", "Power modes need power-profiles-daemon",
+        bg(["notify-send", "-a", "rodySHELL", "Power modes need power-profiles-daemon",
             "Install it (Arch: power-profiles-daemon, NixOS: services.power-profiles-daemon.enable)"])
         return
     r = run(["powerprofilesctl", "set", name], 10)
     if r is None or r.returncode != 0:
-        bg(["notify-send", "-a", "DarkShadow's Shell", "Could not switch the power mode",
+        bg(["notify-send", "-a", "rodySHELL", "Could not switch the power mode",
             (r.stderr.strip() if r else "") or "Is power-profiles-daemon running?"])
 
 
@@ -223,7 +223,7 @@ def confirm(question):
     if not shutil.which("zenity"):
         return True
     try:
-        r = subprocess.run(["zenity", "--question", "--title", "DarkShadow's Shell", "--text", question, "--ok-label", "Yes",
+        r = subprocess.run(["zenity", "--question", "--title", "rodySHELL", "--text", question, "--ok-label", "Yes",
                             "--cancel-label", "No"], capture_output=True, timeout=60)
         return r.returncode == 0
     except Exception:

@@ -1,7 +1,7 @@
 import QtQuick
 
 // The background of a desktop widget; its colors come from the widget's palette (WPal.qml).
-//   DarkShadow: frosted glass over your blurred wallpaper (or a plain dark card, or solid when blur is off / Light mode)
+//   rodySHELL: frosted glass over your blurred wallpaper (or a plain dark card, or solid when blur is off / Light mode)
 //   Google:     a soft card tinted with your theme color, rounder corners
 //   Outline:    no fill, only a thin line; the text sits right on the wallpaper
 Rectangle {

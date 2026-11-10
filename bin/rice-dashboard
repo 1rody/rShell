@@ -224,7 +224,7 @@ def ensure_shell():
 
 
 def bar_on():
-    """the DarkShadow bar (the island lives in it) is on"""
+    """the rodySHELL bar (the island lives in it) is on"""
     try:
         return json.load(open(DIR + "/bar.json")).get("enabled", True) is not False
     except Exception:

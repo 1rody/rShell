@@ -3,7 +3,7 @@ import QtQuick
 // A small picture of the notification center for the style picker (see bin/rice-notify: glass, solid, google).
 Item {
     id: m
-    property string look: "glass"          // glass (DarkShadow Shell) | solid (Dark) | google
+    property string look: "glass"          // glass (rodySHELL) | solid (Dark) | google
     property string surface: "graphite"
     property string acc: "#d4d4d4"
     property string accFg: "#0d0d0d"

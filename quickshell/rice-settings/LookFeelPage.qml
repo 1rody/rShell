@@ -216,7 +216,7 @@ Item {
                 text: I18n.t("You use your own fastfetch config: the choices below are saved but not used.")
                 font.pixelSize: 13; color: M3.inkTertiaryC }
             Btn { anchors.right: parent.right; anchors.rightMargin: 12; anchors.verticalCenter: parent.verticalCenter
-                text: I18n.t("Use DarkShadow's"); sym: "restart_alt"; icon: ""; onClicked: page.look(["fetch-own"]) }
+                text: I18n.t("Use rodySHELL's"); sym: "restart_alt"; icon: ""; onClicked: page.look(["fetch-own"]) }
         }
         ToggleRow {
             label: I18n.t("Show it when a terminal opens")
@@ -227,7 +227,7 @@ Item {
         SegRow {
             label: "Logo"
             desc: page.ff.logo === "wallpaper" && page.termInfo && !page.termInfo.images
-                ? page.termNow + " cannot show pictures: the moon shows instead" : "Your distro's, small like pfetch, DarkShadow's moon or your wallpaper"
+                ? page.termNow + " cannot show pictures: the moon shows instead" : "Your distro's, small like pfetch, rodySHELL's moon or your wallpaper"
             options: [{ label: "Distro", value: "distro" }, { label: "pfetch", value: "small" }, { label: "Moon", value: "darkshadow" },
                       { label: "Wallpaper", value: "wallpaper" }, { label: "None", value: "none" }]
             current: page.ff.logo || "distro"

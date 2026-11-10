@@ -1,4 +1,4 @@
--- DarkShadow's Shell: your own keys for the shell's actions (Settings > System > Keybinds, the pencil next to a key).
+-- rodySHELL: your own keys for the shell's actions (Settings > System > Keybinds, the pencil next to a key).
 -- The keys you chose are in ~/.config/rice/keys.conf (id=KEYS); this file is loaded after the others, takes the
 -- default key away from the action and gives it the one you chose. Missing pieces never stop the config.
 

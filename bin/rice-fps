@@ -4,8 +4,8 @@
 # makes MangoHud write one line per second to ~/.cache/rice/mangohud; "off" takes it out again.
 conf="$HOME/.config/MangoHud/MangoHud.conf"
 dir="$HOME/.cache/rice/mangohud"
-begin="# >>> DarkShadow game bar (rice-fps)"
-end="# <<< DarkShadow game bar"
+begin="# >>> rodySHELL game bar (rice-fps)"
+end="# <<< rodySHELL game bar"
 strip() { [ -f "$conf" ] && sed -i "/^$begin\$/,/^$end\$/d" "$conf"; }
 case "${1:-state}" in
   on)

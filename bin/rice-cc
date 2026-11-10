@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""rice-cc: the control center of DarkShadow's Shell (switches, sliders, music and notifications).
+"""rice-cc: the control center of rodySHELL (switches, sliders, music and notifications).
   rice-cc [toggle|open|close]        show or hide it (the bell on the bar, SUPER + N)
   rice-cc engine shell|swaync|state  who shows notifications: the shell itself (pop-ups and the list in the
                                      control center) or swaync (as before)

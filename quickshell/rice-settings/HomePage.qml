@@ -20,7 +20,7 @@ Item {
         "SUPER + W opens the wallpaper menu. The Auto theme follows your new wallpaper.",
         "Drag the desktop widgets anywhere, their position is saved.",
         "Pick a scheme in Theme to recolor the bar, borders, notifications and lock screen.",
-        "Try the Islands or Pills style in DarkShadow bar for a floating look.",
+        "Try the Islands or Pills style in rodySHELL bar for a floating look.",
         "Idle & Lockscreen decides when the screen locks and when the computer sleeps.",
         "Click your picture in the sidebar to change it. It is also shown on the lock screen.",
         "Gaming mode turns off animations, blur and gaps. Click it again to bring them back.",

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""rice-rofi: the settings of the DarkShadow Launcher (Settings > Launcher). The name stays from the days of Rofi,
+"""rice-rofi: the settings of the rodySHELL Launcher (Settings > Launcher). The name stays from the days of Rofi,
 which is not used any more; apply also takes the old Rofi theme out of rofi's config.
 
   rice-rofi state            JSON for the settings app and the launcher

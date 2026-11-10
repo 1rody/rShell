@@ -4,7 +4,7 @@
   rice-look state                  JSON for Settings
   rice-look fetch KEY VALUE        on_open on|off, logo distro|small|darkshadow|wallpaper|none,
                                    info full|compact|minimal, labels text|icons, colors wallpaper|plain
-  rice-look fetch-own              use DarkShadow's fastfetch config again (instead of your own)
+  rice-look fetch-own              use rodySHELL's fastfetch config again (instead of your own)
   rice-look preview                fastfetch as HTML (the preview in Settings)
   rice-look shell fish|zsh|bash    the shell your terminals start
   rice-look login-shell            make it your login shell too (opens a terminal: chsh asks your password)
@@ -16,7 +16,7 @@
 
 Your shell and terminal get the wallpaper's colors, the monospace font (Settings > Appearance > Fonts) and the
 see-through background of kitty. Files that are yours (a foot.ini, alacritty.toml, ghostty config you wrote) are
-kept: the DarkShadow look goes in its own file that yours includes.
+kept: the rodySHELL look goes in its own file that yours includes.
 """
 import html
 import json
@@ -36,7 +36,7 @@ BIN = HOME + "/.local/bin"
 CACHE = HOME + "/.cache/rice"
 FF_DIR = CFG + "/fastfetch"
 FF_CFG = FF_DIR + "/config.jsonc"
-MARK = "DarkShadow's Shell"
+MARK = "rodySHELL"
 
 SHELLS = [
     {"id": "fish", "name": "fish", "desc": "Friendly: suggestions as you type, colors, no setup"},
@@ -235,8 +235,8 @@ INFO = {
                 "memory", "break", "colors"],
     "minimal": ["title", "os", "wm", "shell", "terminal", "memory"],
 }
-# DarkShadow's own logo: a crescent moon and a few stars ($1 the wallpaper's main color, $2 the second one)
-# DarkShadow's own logo: a crescent moon with craters and a few stars, about as big as a distro logo
+# rodySHELL's own logo: a crescent moon and a few stars ($1 the wallpaper's main color, $2 the second one)
+# rodySHELL's own logo: a crescent moon with craters and a few stars, about as big as a distro logo
 # ($1 the wallpaper's main color, $2 the second one for the craters, $3 the stars)
 DS_LOGO = "\n".join([
     '    $3·         $1▄▄▄▄▄▄',
@@ -689,7 +689,7 @@ def main(a):
         print({"on_open": "Fastfetch when a terminal opens: " + v}.get(k, "Fastfetch: " + v))
     elif cmd == "fetch-own":
         apply_fetch(c, True)
-        print("Fastfetch uses DarkShadow's look again")
+        print("Fastfetch uses rodySHELL's look again")
     elif cmd == "preview":
         print(json.dumps(preview()))
     elif cmd == "shell" and len(a) == 3:

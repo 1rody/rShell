@@ -37,7 +37,7 @@ DEFAULTS = {
              "apps": ["kitty", "org.gnome.Nautilus", "firefox", "spotify", "discord", "steam"]},
     "lock": {"toolbars": False, "widgets": False, "media": False},
     "widgetBlur": True,
-    "widgetTheme": "shadow",  # how the widget cards look: shadow (DarkShadow's Shell), google, outline
+    "widgetTheme": "shadow",  # how the widget cards look: shadow (rodySHELL), google, outline
     "widgetAdapt": True,      # text and cards turn light or dark with the wallpaper behind each widget
     "autoHide": False,       # widgets hide while windows are open (Settings > Desktop)      # blurred wallpaper behind the widget cards (Settings > Desktop > Widgets)
     "editing": False,

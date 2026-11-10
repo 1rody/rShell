@@ -17,7 +17,7 @@
 -- require("myColors")
 
 
--- DarkShadow's Shell: settings this Hyprland does not know are skipped instead of stopping the config
+-- rodySHELL: settings this Hyprland does not know are skipped instead of stopping the config
 pcall(require, "rice-guard")
 
 ------------------

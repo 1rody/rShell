@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# DarkShadow's Shell installer.
+# rodySHELL installer.
 # Works for any user (everything uses $HOME / $USER). Arch-based distros get their packages
 # installed; NixOS gets the module to add; everything else gets a list of what to install.
 set -Euo pipefail
@@ -15,7 +15,7 @@ HAVE_VERSION="$(tr -d ' \r\n' 2>/dev/null <"$HOME/.config/rice/version" || true)
 ASSUME_YES=0; DRY_RUN=0; MODE=install; SKIP_PKGS=0; PULLED=0; TAKE_SETTINGS_ARG=0; WM_ARG=""; AUR_ARG=""
 usage() {
   cat <<U
-DarkShadow's Shell installer V$RICE_VERSION
+rodySHELL installer V$RICE_VERSION
 
 Usage: ./install.sh [options]
   -y, --yes          install everything, no questions
@@ -55,8 +55,8 @@ if [ "$(id -u)" = 0 ] && [ -z "${SHADOWS_ALLOW_ROOT:-}" ]; then
 fi
 
 STAMP="$(date +%Y%m%d-%H%M%S)"
-BK="$HOME/.config/darkshadows-shell-backup-$STAMP"
-LOG="${TMPDIR:-/tmp}/darkshadows-shell-install-$STAMP.log"
+BK="$HOME/.config/rodyshell-backup-$STAMP"
+LOG="${TMPDIR:-/tmp}/rodyshell-install-$STAMP.log"
 : >"$LOG"
 IN_HYPR=0; [ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ] && command -v hyprctl >/dev/null 2>&1 && IN_HYPR=1
 IN_NIRI=0; [ -n "${NIRI_SOCKET:-}" ] && command -v niri >/dev/null 2>&1 && IN_NIRI=1
@@ -395,7 +395,7 @@ step_packages() {
       info "NixOS installs packages from your system configuration, not from this script."
       note "Add this line to /etc/nixos/configuration.nix:"
       printf '\n        %simports = [ %s/nix/module.nix ];%s\n\n' "$CW" "$ROOT" "$C0"
-      note "or with flakes:  inputs.darkshadows-shell.url = \"github:shadowww-dev/shadows-shell\";"
+      note "or with flakes:  inputs.rodyshell.url = \"github:1rody/rShell\";"
       note "then run:  sudo nixos-rebuild switch"
       note "Infinite Desktop (SUPER + ALT + mouse) also needs:  users.users.$USER.extraGroups = [ \"input\" ];"
       ;;
@@ -456,7 +456,7 @@ put_wallpapers() {
 }
 quiet_fish() {
   mkdir -p "$HOME/.config/fish/conf.d"
-  printf '# DarkShadow'"'"'s Shell: no "Welcome to fish" message\nset -g fish_greeting\n' >"$HOME/.config/fish/conf.d/darkshadows.fish"
+  printf '# rodySHELL'"'"'s Shell: no "Welcome to fish" message\nset -g fish_greeting\n' >"$HOME/.config/fish/conf.d/darkshadows.fish"
 }
 step_fonts() {
   task "Fonts: Google Sans Flex & Code, Inter, Rubik, Nerd Font icons, clock fonts" timeout 400 "$ROOT/bin/rice-fonts"
@@ -608,7 +608,7 @@ write_gpu() {
   if [ "$nv" = 1 ] && { [ "$other" = 0 ] || [ "$nvscreen" = 1 ]; }; then
     mkdir -p "$HOME/.config/hypr"
     cat >"$f" <<'LUA'
--- written by DarkShadow's Shell for NVIDIA graphics (install.sh)
+-- written by rodySHELL for NVIDIA graphics (install.sh)
 -- the cursor is drawn in software: with a hardware cursor it can be invisible on NVIDIA
 hl.config({ cursor = { no_hardware_cursors = true } })
 LUA
@@ -662,7 +662,7 @@ wire_hypr() {
   [ -f "$lua" ] || return 0
   # settings this Hyprland does not know are skipped instead of stopping the whole config
   if [ -f "$HOME/.config/hypr/rice-guard.lua" ] && ! grep -q 'rice-guard' "$lua"; then
-    printf '%s\n%s\n\n' "-- DarkShadow's Shell: settings this Hyprland does not know are skipped instead of stopping the config" 'pcall(require, "rice-guard")' | cat - "$lua" >"$lua.rice-new" && mv -f "$lua.rice-new" "$lua"
+    printf '%s\n%s\n\n' "-- rodySHELL: settings this Hyprland does not know are skipped instead of stopping the config" 'pcall(require, "rice-guard")' | cat - "$lua" >"$lua.rice-new" && mv -f "$lua.rice-new" "$lua"
   fi
   if [ -f "$HOME/.config/hypr/rice-gpu.lua" ] && ! grep -q 'rice-gpu' "$lua"; then printf '\npcall(require, "rice-gpu")\n' >>"$lua"; fi
   # Settings > Desktop > Infinite Desktop (SUPER + F)
@@ -709,7 +709,7 @@ step_finish() {
   task "Notifications style and blur" t "$BIN/rice-notify" apply
   command -v hyprlock >/dev/null 2>&1 && task "Lock screen and idle timers" t "$BIN/rice-lock" apply
   task "Launcher and bar blur" t "$BIN/rice-rofi" apply
-  [ -x "$BIN/rice-bar" ] && task "DarkShadow bar (Waybar stays off)" t bash -c "\"$BIN/rice-bar\" migrate && \"$BIN/rice-bar\" start"
+  [ -x "$BIN/rice-bar" ] && task "rodySHELL bar (Waybar stays off)" t bash -c "\"$BIN/rice-bar\" migrate && \"$BIN/rice-bar\" start"
   task "Hot corner" t "$BIN/rice-hotcorner" apply
   [ -x "$BIN/desktop-set" ] && task "Dock and widget blur" t "$BIN/desktop-set" dock-blur
   [ -x "$BIN/rice-dashboard" ] && task "Dashboard blur" t "$BIN/rice-dashboard" blur
@@ -758,7 +758,7 @@ restart_shell() {
 
 do_restore() {
   local last
-  last="$(find "$HOME/.config" -maxdepth 1 -type d \( -name 'darkshadows-shell-backup-*' -o -name 'shadows-shell-backup-*' \) 2>/dev/null | sort | tail -n1 || true)"
+  last="$(find "$HOME/.config" -maxdepth 1 -type d \( -name 'rodyshell-backup-*' -o -name 'rodyshell-backup-*' \) 2>/dev/null | sort | tail -n1 || true)"
   [ -n "$last" ] || { fail "No backup found."; exit 1; }
   title "Restore"
   kv "Backup" "$last"
@@ -892,16 +892,16 @@ if [ "$DRY_RUN" = 1 ]; then
   printf '  %s%sDry run finished.%s Nothing was changed.\n' "$CB" "$CW" "$C0"
 else
   if [ "$MODE" = update ] && ver_newer "$RICE_VERSION" "${HAVE_VERSION:-2.01}"; then
-    printf '  %s%sDarkShadow'"'"'s Shell updated to V%s%s  (was V%s)\n' "$CB" "$CW" "$RICE_VERSION" "$C0" "${HAVE_VERSION:-2.01}"
-  elif [ "$MODE" = update ]; then printf '  %s%sDarkShadow'"'"'s Shell V%s%s  newest version, refreshed\n' "$CB" "$CW" "$RICE_VERSION" "$C0"
-  else printf '  %s%sDarkShadow'"'"'s Shell V%s is installed.%s\n' "$CB" "$CW" "$RICE_VERSION" "$C0"; fi
+    printf '  %s%srodySHELL'"'"'s Shell updated to V%s%s  (was V%s)\n' "$CB" "$CW" "$RICE_VERSION" "$C0" "${HAVE_VERSION:-2.01}"
+  elif [ "$MODE" = update ]; then printf '  %s%srodySHELL'"'"'s Shell V%s%s  newest version, refreshed\n' "$CB" "$CW" "$RICE_VERSION" "$C0"
+  else printf '  %s%srodySHELL'"'"'s Shell V%s is installed.%s\n' "$CB" "$CW" "$RICE_VERSION" "$C0"; fi
 fi
 hr
 if [ -n "$miss" ]; then warn "Still missing: $miss"; else ok "All needed programs are installed"; fi
 if [ -f "$HOME/.cache/rice/gpu-env-fixed" ] && [ "$DRY_RUN" != 1 ]; then
   warn "Log out and back in once: videos in Brave, Chrome and Discord (and GIFs) play again after that."
   note "An older version set NVIDIA video variables that broke them; they are gone now."
-  command -v notify-send >/dev/null 2>&1 && notify-send -a "DarkShadow's Shell" "Log out and back in once" "Videos and GIFs in Brave, Chrome and Discord play again after that."
+  command -v notify-send >/dev/null 2>&1 && notify-send -a "rodySHELL" "Log out and back in once" "Videos and GIFs in Brave, Chrome and Discord play again after that."
   rm -f "$HOME/.cache/rice/gpu-env-fixed"
 fi
 old_hypr="$(hypr_too_old)"

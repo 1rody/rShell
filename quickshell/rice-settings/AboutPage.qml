@@ -2,7 +2,7 @@ import Quickshell
 import Quickshell.Io
 import QtQuick
 
-// Settings > About: the version of DarkShadow's Shell, updates, this computer and what it is made with.
+// Settings > About: the version of rodySHELL, updates, this computer and what it is made with.
 Item {
     id: page
     property var ctl
@@ -56,7 +56,7 @@ Item {
                 x: 178; anchors.verticalCenter: parent.verticalCenter
                 width: parent.width - 178 - 24
                 spacing: 6
-                T { kind: "title"; text: I18n.t("DarkShadow's Shell"); font.pixelSize: 28; font.weight: Font.Medium; color: M3.inkPrimaryC }
+                T { kind: "title"; text: I18n.t("rodySHELL"); font.pixelSize: 28; font.weight: Font.Medium; color: M3.inkPrimaryC }
                 Row {
                     spacing: 8
                     Rectangle { width: vt.implicitWidth + 20; height: 26; radius: 13; color: M3.primary
@@ -70,14 +70,14 @@ Item {
                     spacing: 8
                     topPadding: 4
                     Btn { text: updProc.running ? "Checking..." : "Check for updates"; sym: "update"; icon: ""; primary: true; onClicked: if (!updProc.running) updProc.running = true }
-                    Btn { text: "GitHub"; sym: "code"; icon: ""; onClicked: page.open("https://github.com/shadowww-dev/shadows-shell") }
+                    Btn { text: "GitHub"; sym: "code"; icon: ""; onClicked: page.open("https://github.com/1rody/rShell") }
                 }
             }
         }
         T { visible: page.upd !== ""; text: page.upd; font.pixelSize: 12; color: M3.inkDim; leftPadding: 6 }
 
         // ---------- this computer ----------
-        SectionTitle { text: I18n.t("This computer"); sub: I18n.t("What DarkShadow's Shell runs on.") }
+        SectionTitle { text: I18n.t("This computer"); sub: I18n.t("What rodySHELL runs on.") }
         Grid {
             id: grid
             width: parent.width

@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Installs the fonts DarkShadow's Shell uses (Google Sans Flex and Google Sans Code, Inter, Rubik, Material Symbols
+# Installs the fonts rodySHELL uses (Google Sans Flex and Google Sans Code, Inter, Rubik, Material Symbols
 # Rounded and the six lock screen clock fonts) for the current user.
 # Works on any distro (NixOS too): files go to ~/.local/share/fonts, no root needed.
 #   rice-fonts           install what is missing
 #   rice-fonts status    show what is installed
 set -euo pipefail
-dir="$HOME/.local/share/fonts/shadows-shell"
+dir="$HOME/.local/share/fonts/rodyshell"
 INTER_URL="https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip"
 RUBIK_URL="https://raw.githubusercontent.com/google/fonts/main/ofl/rubik/Rubik%5Bwght%5D.ttf"
 # icons of the dashboard (the same set Caelestia and end4 use)

@@ -4,7 +4,7 @@ import Quickshell.Wayland
 import Quickshell.Services.Pam
 import QtQuick
 
-// The lock screen of DarkShadow's Shell (Settings > Idle & Lockscreen), started by `rice-lock now`.
+// The lock screen of rodySHELL (Settings > Idle & Lockscreen), started by `rice-lock now`.
 // It locks the session with the Wayland session-lock protocol (so nothing can be seen or clicked behind it) and
 // checks your password with PAM (the same rules hyprlock uses). rice-lock watches it: if it does not lock within a
 // few seconds, or quits without unlocking, hyprlock takes over, so you can never be locked out.

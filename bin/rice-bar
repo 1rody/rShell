@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""rice-bar: the DarkShadow bar, the Quickshell bar of this shell (Settings > DarkShadow bar and Bar layout).
+"""rice-bar: the rodySHELL bar, the Quickshell bar of this shell (Settings > rodySHELL bar and Bar layout).
 
   rice-bar state                  JSON for the settings app (options and layout)
   rice-bar set KEY VALUE          style (flat|island|islands|pills|notch|dynamic), island_hover|island_volume|island_ws|island_notifs (on|off), autohide, shadow, position (top|bottom), height, opacity, tray_size (12-28),
@@ -7,10 +7,10 @@
   rice-bar layout-set JSON        {"left": [...], "center": [...], "right": [...]}
   rice-bar layout-add ZONE NAME [BEFORE]   put a module on the bar (ZONE left|center|right)
   rice-bar layout-reset           the default layout
-  rice-bar on | off               off: use Waybar again (the old bar), on: the DarkShadow bar again
-  rice-bar enabled                exit code 0 while the DarkShadow bar is on
-  rice-bar migrate                installer: a config from before the DarkShadow bar (or none) turns it on once
-  rice-bar start                  autostart: Waybar only when the DarkShadow bar is off
+  rice-bar on | off               off: use Waybar again (the old bar), on: the rodySHELL bar again
+  rice-bar enabled                exit code 0 while the rodySHELL bar is on
+  rice-bar migrate                installer: a config from before the rodySHELL bar (or none) turns it on once
+  rice-bar start                  autostart: Waybar only when the rodySHELL bar is off
 Modules: launcher workspaces title media island tray volume network bluetooth battery notifications power
 """
 import json
@@ -144,7 +144,7 @@ def main(a):
             c["enabled"] = True
         c["v"] = 2
         save(c)
-        print("DarkShadow bar " + ("on" if c["enabled"] else "off (your choice)"))
+        print("rodySHELL bar " + ("on" if c["enabled"] else "off (your choice)"))
     elif cmd == "enabled":
         sys.exit(0 if c["enabled"] else 1)
     elif cmd == "start":

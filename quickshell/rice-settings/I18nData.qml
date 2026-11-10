@@ -9,7 +9,7 @@ Singleton {
         "pl": ({
             "Home": "Start",
             "Sfx & sounds": "Dźwięki i efekty",
-            "DarkShadow bar": "Pasek DarkShadow",
+            "rodySHELL bar": "Pasek rodySHELL",
             "Bar layout": "Układ paska",
             "Recorder": "Nagrywanie",
             "Dynamic island": "Dynamiczna wyspa",
@@ -96,7 +96,7 @@ Singleton {
         "pt-BR": ({
             "Home": "Início",
             "Sfx & sounds": "Sons e efeitos",
-            "DarkShadow bar": "Barra DarkShadow",
+            "rodySHELL bar": "Barra rodySHELL",
             "Bar layout": "Layout da barra",
             "Recorder": "Gravador",
             "Dynamic island": "Ilha dinâmica",
@@ -183,7 +183,7 @@ Singleton {
         "es": ({
             "Home": "Inicio",
             "Sfx & sounds": "Sonidos y efectos",
-            "DarkShadow bar": "Barra DarkShadow",
+            "rodySHELL bar": "Barra rodySHELL",
             "Bar layout": "Diseño de la barra",
             "Recorder": "Grabadora",
             "Dynamic island": "Isla dinámica",
@@ -270,7 +270,7 @@ Singleton {
         "fr": ({
             "Home": "Accueil",
             "Sfx & sounds": "Sons et effets",
-            "DarkShadow bar": "Barre DarkShadow",
+            "rodySHELL bar": "Barre rodySHELL",
             "Bar layout": "Disposition de la barre",
             "Recorder": "Enregistreur",
             "Dynamic island": "Île dynamique",
@@ -357,7 +357,7 @@ Singleton {
         "de": ({
             "Home": "Start",
             "Sfx & sounds": "Töne und Effekte",
-            "DarkShadow bar": "DarkShadow-Leiste",
+            "rodySHELL bar": "rodySHELL-Leiste",
             "Bar layout": "Leistenlayout",
             "Recorder": "Rekorder",
             "Dynamic island": "Dynamic Island",
@@ -444,7 +444,7 @@ Singleton {
         "it": ({
             "Home": "Home",
             "Sfx & sounds": "Suoni ed effetti",
-            "DarkShadow bar": "Barra DarkShadow",
+            "rodySHELL bar": "Barra rodySHELL",
             "Bar layout": "Layout della barra",
             "Recorder": "Registratore",
             "Dynamic island": "Isola dinamica",
@@ -531,7 +531,7 @@ Singleton {
         "nl": ({
             "Home": "Start",
             "Sfx & sounds": "Geluiden en effecten",
-            "DarkShadow bar": "DarkShadow-balk",
+            "rodySHELL bar": "rodySHELL-balk",
             "Bar layout": "Balkindeling",
             "Recorder": "Recorder",
             "Dynamic island": "Dynamic Island",
@@ -618,7 +618,7 @@ Singleton {
         "ru": ({
             "Home": "Главная",
             "Sfx & sounds": "Звуки и эффекты",
-            "DarkShadow bar": "Панель DarkShadow",
+            "rodySHELL bar": "Панель rodySHELL",
             "Bar layout": "Раскладка панели",
             "Recorder": "Запись экрана",
             "Dynamic island": "Динамический остров",
@@ -705,7 +705,7 @@ Singleton {
         "uk": ({
             "Home": "Головна",
             "Sfx & sounds": "Звуки та ефекти",
-            "DarkShadow bar": "Панель DarkShadow",
+            "rodySHELL bar": "Панель rodySHELL",
             "Bar layout": "Розкладка панелі",
             "Recorder": "Запис екрана",
             "Dynamic island": "Динамічний острів",
@@ -792,7 +792,7 @@ Singleton {
         "tr": ({
             "Home": "Ana sayfa",
             "Sfx & sounds": "Sesler ve efektler",
-            "DarkShadow bar": "DarkShadow çubuğu",
+            "rodySHELL bar": "rodySHELL çubuğu",
             "Bar layout": "Çubuk düzeni",
             "Recorder": "Kaydedici",
             "Dynamic island": "Dinamik ada",
@@ -879,7 +879,7 @@ Singleton {
         "cs": ({
             "Home": "Domů",
             "Sfx & sounds": "Zvuky a efekty",
-            "DarkShadow bar": "Lišta DarkShadow",
+            "rodySHELL bar": "Lišta rodySHELL",
             "Bar layout": "Rozvržení lišty",
             "Recorder": "Záznam",
             "Dynamic island": "Dynamický ostrov",
@@ -966,7 +966,7 @@ Singleton {
         "sv": ({
             "Home": "Hem",
             "Sfx & sounds": "Ljud och effekter",
-            "DarkShadow bar": "DarkShadow-fältet",
+            "rodySHELL bar": "rodySHELL-fältet",
             "Bar layout": "Fältets layout",
             "Recorder": "Inspelare",
             "Dynamic island": "Dynamiska ön",
@@ -1053,7 +1053,7 @@ Singleton {
         "ro": ({
             "Home": "Acasă",
             "Sfx & sounds": "Sunete și efecte",
-            "DarkShadow bar": "Bara DarkShadow",
+            "rodySHELL bar": "Bara rodySHELL",
             "Bar layout": "Aspectul barei",
             "Recorder": "Înregistrator",
             "Dynamic island": "Insula dinamică",
@@ -1140,7 +1140,7 @@ Singleton {
         "hu": ({
             "Home": "Kezdőlap",
             "Sfx & sounds": "Hangok és effektek",
-            "DarkShadow bar": "DarkShadow sáv",
+            "rodySHELL bar": "rodySHELL sáv",
             "Bar layout": "Sáv elrendezése",
             "Recorder": "Felvevő",
             "Dynamic island": "Dinamikus sziget",
@@ -1227,7 +1227,7 @@ Singleton {
         "ja": ({
             "Home": "ホーム",
             "Sfx & sounds": "サウンドとエフェクト",
-            "DarkShadow bar": "DarkShadow バー",
+            "rodySHELL bar": "rodySHELL バー",
             "Bar layout": "バーのレイアウト",
             "Recorder": "レコーダー",
             "Dynamic island": "ダイナミックアイランド",
@@ -1314,7 +1314,7 @@ Singleton {
         "ko": ({
             "Home": "홈",
             "Sfx & sounds": "소리 및 효과",
-            "DarkShadow bar": "DarkShadow 바",
+            "rodySHELL bar": "rodySHELL 바",
             "Bar layout": "바 레이아웃",
             "Recorder": "녹화기",
             "Dynamic island": "다이내믹 아일랜드",
@@ -1401,7 +1401,7 @@ Singleton {
         "zh-CN": ({
             "Home": "主页",
             "Sfx & sounds": "声音与音效",
-            "DarkShadow bar": "DarkShadow 状态栏",
+            "rodySHELL bar": "rodySHELL 状态栏",
             "Bar layout": "状态栏布局",
             "Recorder": "录制",
             "Dynamic island": "灵动岛",
@@ -1488,7 +1488,7 @@ Singleton {
         "id": ({
             "Home": "Beranda",
             "Sfx & sounds": "Suara & efek",
-            "DarkShadow bar": "Bilah DarkShadow",
+            "rodySHELL bar": "Bilah rodySHELL",
             "Bar layout": "Tata letak bilah",
             "Recorder": "Perekam",
             "Dynamic island": "Dynamic island",
@@ -1575,7 +1575,7 @@ Singleton {
         "vi": ({
             "Home": "Trang chủ",
             "Sfx & sounds": "Âm thanh & hiệu ứng",
-            "DarkShadow bar": "Thanh DarkShadow",
+            "rodySHELL bar": "Thanh rodySHELL",
             "Bar layout": "Bố cục thanh",
             "Recorder": "Trình ghi",
             "Dynamic island": "Dynamic island",

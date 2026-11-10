@@ -65,7 +65,7 @@ Item {
             width: parent.width
             height: pv.height
 
-            // the DarkShadow lock screen, in small (Preview shows the real one)
+            // the rodySHELL lock screen, in small (Preview shows the real one)
             Rectangle {
                 id: npv
                 visible: page.v("engine", "shell") === "shell"
@@ -329,9 +329,9 @@ Item {
         SegRow {
             label: I18n.t("Lock screen")
             desc: page.v("engine", "shell") === "shell"
-                  ? "DarkShadow: Material 3, your shape and wavy progress (hyprlock steps in if it ever fails)"
+                  ? "rodySHELL: Material 3, your shape and wavy progress (hyprlock steps in if it ever fails)"
                   : "hyprlock: the classic lock screen"
-            options: [{ label: "DarkShadow", value: "shell" }, { label: "hyprlock", value: "hyprlock" }]
+            options: [{ label: "rodySHELL", value: "shell" }, { label: "hyprlock", value: "hyprlock" }]
             current: page.v("engine", "shell")
             onChosen: function(x) { page.setv("engine", x) }
         }
