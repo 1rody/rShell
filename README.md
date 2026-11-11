@@ -6,3 +6,5 @@ Based on [DarkShadow's Shell](https://github.com/shadowww-dev/DarkShadowShell) b
 
 - Install: `./install-cosmic.sh`
 - Build a bootable ISO: `tools/build-iso.sh` (needs `RS_PW` = sudo password)
+
+- fork idealized b 1rody and coded with claude + qwem + 1rody and other models + me <3 
